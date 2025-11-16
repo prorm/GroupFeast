@@ -1,3 +1,24 @@
+node_modules/
+dist/
+build/
+.vite/
+/.cache
+.env
+.env.local
+.env.*.local
+.DS_Store
+.vscode/
+.idea/
+.log
+.npmrc
+.yarnrc
+.pnp.js
+.pnp.cjs
+coverage/
+.venv/
+venv/
+__pycache__/
+*.pyc
 # Logs
 logs
 *.log
