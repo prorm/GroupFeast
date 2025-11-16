@@ -1,0 +1,58 @@
+/* src/GradientText.css */
+
+.animated-gradient-text {
+  position: relative;
+  display: inline-block;       /* doesn't take the whole row */
+  line-height: 1;
+  vertical-align: middle;
+}
+
+/* overlay / border — only visible when showBorder = true (class added by JSX) */
+.animated-gradient-text.with-border .gradient-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  /* glass/dark card look for the overlay (optional) */
+  background: rgba(0,0,0,0.45);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Make sure there's no accidental padding / background on the wrapper */
+.animated-gradient-text.no-border .gradient-overlay {
+  display: none;
+}
+
+/* THE IMPORTANT PART: gradient applied to text only */
+.gradient-text {
+  position: relative;
+  z-index: 1; /* above overlay */
+  display: inline-block;
+
+  /* gradient background which will be clipped to text */
+  background-image: var(--gt-gradient, linear-gradient(90deg,#ff8a00,#ff3b00));
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+
+  /* gradient animation */
+  animation: gt-move var(--gt-speed, 8s) linear infinite;
+
+  /* reset spacing that causes the "box" look */
+  background-origin: border-box;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+}
+
+/* subtle animation */
+@keyframes gt-move {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* utility: if you need bigger text, style the class you pass from App.css */

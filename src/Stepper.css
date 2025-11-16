@@ -1,0 +1,167 @@
+/* Main container (transparent — no ugly box) */
+.gf-stepper {
+.gf-stepper {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* Stepper Header */
+.gf-stepper-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.8rem;
+  gap: 0.6rem;
+}
+
+/* Circles */
+.gf-step-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ddd;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: 0.18s ease;
+}
+
+.gf-step-circle.active {
+  background: linear-gradient(45deg, #ff8800, #ff5400);
+  color: #fff;
+  box-shadow: 0 0 8px rgba(255, 110, 30, 0.35);
+}
+
+/* Connecting lines */
+.gf-step-line {
+  flex: none;
+  width: 56px; /* fixed connector width to avoid header shifting */
+  height: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  margin: 0 10px;
+}
+
+/* Step content area */
+.gf-step-content {
+  text-align: center;
+  padding: 1rem 0.6rem;
+  box-sizing: border-box;
+  /* keep content area the same size across steps to avoid jumps */
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.gf-step-content h2 {
+  font-size: 1.25rem;
+  background: linear-gradient(45deg, #ff8800, #ff5400);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.gf-step-content p {
+  color: #d6d6d6;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Buttons */
+.gf-stepper-controls {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.gf-btn {
+  padding: 0.6rem 1.2rem;
+  border-radius: 25px;
+  font-size: 1rem;
+  cursor: pointer;
+  border: none;
+  transition: 0.25s ease;
+  min-width: 110px;
+  box-sizing: border-box;
+  background-clip: padding-box;
+}
+
+/* Back button */
+.gf-btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ddd;
+}
+
+.gf-btn-secondary:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Next/Finish button */
+.gf-btn-primary {
+  background: linear-gradient(45deg, #ff8800, #ff3300);
+  color: #fff;
+  font-weight: 600;
+}
+
+.gf-btn-primary:hover {
+  filter: brightness(1.1);
+}
+
+.gf-btn:focus {
+  outline: none;
+  /* use box-shadow for focus ring so it doesn't affect layout */
+  box-shadow: 0 0 0 6px rgba(255,136,0,0.12);
+}
+/* Remove ReactBits default padding, background, blue placeholder */
+.gf-step {
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* Remove ReactBits built-in banner image region */
+.gf-step > img,
+.step-image,
+.rb-step-image {
+  display: none !important;
+}
+
+/* Prevent giant top spacing */
+.rb-step-content,
+.step-content {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+/* Remove ReactBits default container box */
+.rb-step-wrapper,
+.rb-step-card {
+  background: none !important;
+  padding: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+}

@@ -1,0 +1,64 @@
+.feature-stepper-spotlight-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  /* center vertically and horizontally inside the viewport (leave room for header) */
+  align-items: center;
+  min-height: calc(100vh - 6rem);
+  padding: 2rem 1rem;
+}
+
+
+/* outer section is centered; spotlight wrapper handled by SpotlightCard */
+
+
+/* Title styling */
+.step-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+  background: linear-gradient(45deg, #ff8800, #ff5400);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Description */
+.step-desc {
+  color: #cfcfcf;
+  margin-top: 0.4rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+.gf-stepper-clean {
+  /* constant inner padding around the stepper box so steps don't shift */
+  padding: 1.25rem;
+  width: 440px; /* fixed width to make the stepper stable */
+  margin: auto;
+  background: transparent;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  border-radius: 14px;
+  /* orange themed border that sits inside the padding area (uses box-sizing:border-box) */
+  border: 1.5px solid rgba(255,136,0,0.20);
+  /* soft inner highlight to help the border blend with the glass/matte look */
+  box-shadow: inset 0 0 24px rgba(255,136,0,0.035);
+}
+
+/* make sure the Spotlight wrapper doesn't add extra variable width */
+.feature-stepper-spotlight-section > .card-spotlight {
+  width: 100%;
+  max-width: 520px; /* spotlight wrapper slightly larger to allow glow without shifting inner box */
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}

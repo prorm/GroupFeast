@@ -1,0 +1,227 @@
+
+/* --- Global Styles --- */
+body {
+  font-family: 'Prompt', sans-serif; /* Add your Google Font here! */
+  color: #e6e6e6; /* light text for dark background */
+  margin: 0;
+  /* Dark radial background with a warm orange glow rising from the bottom
+     - linear-gradient (bottom->top) provides the orange fade using the same orange as buttons (#ff6600)
+     - radial-gradient overlaid to keep the center vignette consistent with the design */
+  background-color: #000000;
+  background-image:
+    linear-gradient(to top, rgba(255,102,0,0.24) 0%, rgba(255,102,0,0.12) 12%, rgba(30,22,20,0.04) 40%, rgba(6,6,6,0.6) 70%, #000000 100%),
+    radial-gradient(900px 400px at 50% 18%, rgba(30,22,20,0.9), rgba(6,6,6,0.96) 35%, #030303 100%);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 120px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.55), transparent);
+  z-index: -1;
+}
+
+/* --- App Container (This is the main fix) --- */
+.App {
+  display: flex; /* Aligns children */
+  flex-direction: column; /* Stacks children vertically */
+  align-items: center; /* Centers children horizontally */
+  justify-content: flex-start;
+  min-height: 100vh;
+  padding-top: 4rem; /* Give the nav space from the top */
+  gap: 1.5rem; /* Adds space between the title and the nav */
+  /* Constrain layout width and center the whole app */
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-left: 18px;
+  padding-right: 18px;
+  position: relative; /* ensure stacking context so meteors sit behind */
+  z-index: 10;
+  overflow: hidden; /* clip meteors to the app area */
+}
+/* Ensure content text is centered by default inside the main app */
+.App { text-align: center; }
+
+/* --- Style for your GradientText component --- */
+.GradientTextHeader {
+  font-size: 3rem; /* Make the title big */
+  font-weight: 700;
+  text-align: center;
+  margin: 0;
+  text-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+/* Hero card - locked width for consistent layout */
+.hero {
+  position: relative;
+  width: 720px;          /* locked box width */
+  max-width: 90%;        /* responsive fallback on very small screens */
+  margin: 2rem auto;     /* center horizontally */
+  text-align: center;
+  padding: 3rem 2rem;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(18,18,18,0.9), rgba(12,12,12,0.85));
+  border: 1px solid rgba(255,255,255,0.04);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.02);
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeHero 0.8s ease forwards;
+}
+
+@keyframes fadeHero {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at center,
+    rgba(255, 100, 20, 0.06),
+    transparent 65%
+  );
+  z-index: -1;
+}
+
+/* Very soft ambient glow behind the hero to warm the card */
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  transform: translateX(-50%);
+  width: 900px;
+  height: 420px;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 30%, rgba(255,150,30,0.14), transparent 60%);
+  z-index: -2;
+  filter: blur(28px);
+  border-radius: 50%;
+}
+
+.hero-wrapper {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+/* --- Style for your Page Content --- */
+.page-content {
+  margin-top: 2rem;
+  background: linear-gradient(180deg, rgba(12,12,12,0.85), rgba(8,8,8,0.82));
+  border: 1px solid rgba(255,255,255,0.03);
+  border-radius: 12px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 600px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+}
+/* placeholder removed - hero styles defined above */
+.App {
+  padding-top: 2rem;
+}
+
+.hero-title {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(to right, #ff8800, #ff3300);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  color: #ddd;
+  margin-bottom: 2rem;
+}
+.hero-wrapper {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+
+.hero-btn {
+  padding: 0.8rem 1.8rem;
+  font-size: 1.1rem;
+  background: linear-gradient(90deg, #ff6600, #ff3300);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  color: white;
+  transition: 0.25s;
+}
+
+.hero-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 0 20px rgba(255,120,20,0.35);
+}
+.pill-nav-container {
+  margin-top: 1rem;
+}
+
+/* Center the pill nav itself so the pills stay centered on the page */
+.pill-nav-container { display:flex; justify-content:center; width:100%; }
+
+/* Make page content and hero children center-aligned */
+.page-content, .hero { text-align: center; align-items: center; }
+
+/* Ensure form elements and lists inside page-content remain centered */
+.page-content input, .page-content select, .page-content button { margin: 0 auto; }
+.page-content .radio-list { margin-left: auto; margin-right: auto; }
+
+/* --- Subtle entrance animations for pages --- */
+@keyframes gf-fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gf-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-up {
+  opacity: 0;
+  transform: translateY(10px);
+  animation-name: gf-fade-up;
+  animation-duration: 640ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation-fill-mode: forwards;
+  animation-delay: var(--delay, 0s);
+}
+
+.animate-fade-in {
+  opacity: 0;
+  animation-name: gf-fade-in;
+  animation-duration: 520ms;
+  animation-timing-function: ease-out;
+  animation-fill-mode: forwards;
+  animation-delay: var(--delay, 0s);
+}
+
+.stagger-grid > * {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.stagger-grid .stagger-item.animate-fade-up {
+  /* individual items will use their own --delay */
+}
+
+/* Reduce motion for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-in,
+  .stagger-grid > * { animation: none !important; transform: none !important; opacity: 1 !important; }
+}

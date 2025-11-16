@@ -1,0 +1,151 @@
+/* === src/PillNav.css (The Correct Version) === */
+
+:root {
+  --nav-h: 56px;
+  --logo-size: 40px;
+  --pill-pad-x: 20px;
+  --pill-font-size: 16px;
+}
+
+/* --- Main Nav Container --- */
+.pill-nav-container {
+  display: flex;
+  justify-content: center;
+}
+
+.pill-nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--nav-h);
+  padding: 0 10px;
+  
+  /* This is the "glassmorphism" style */
+  background: var(--base, #1e1e1e); /* Uses baseColor from props */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+
+  border-radius: 99px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  color: var(--pill-text); /* Uses pillTextColor from props */
+  z-index: 10;
+}
+
+/* --- Logo --- */
+.pill-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--logo-size);
+  width: var(--logo-size);
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-left: 6px;
+  margin-right: 8px;
+}
+
+.pill-logo img {
+  height: 100%;
+  width: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* --- Nav Items List --- */
+.pill-nav-items {
+  display: flex;
+}
+
+.pill-list {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 8px;
+}
+
+/* --- The "Pill" Link --- */
+.pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 var(--pill-pad-x);
+  border-radius: 99px;
+  font-size: var(--pill-font-size);
+  font-weight: 500;
+  text-decoration: none;
+  color: inherit;
+  overflow: hidden;
+  z-index: 1;
+  transition: color 0.3s ease;
+}
+
+/* --- Pill Hover State --- */
+.pill:hover {
+  color: var(--hover-text); /* Uses hoveredPillTextColor from props */
+}
+
+/* Active pill: only change text color to the pill (orange) color */
+.pill.is-active {
+  color: #8a8a8a; /* darker neutral grey for better contrast */
+}
+
+/* --- Animation Elements (Required) --- */
+.label-stack {
+  position: relative;
+  display: block;
+  height: 1em;
+  line-height: 1;
+}
+
+.pill-label,
+.pill-label-hover {
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.pill-label-hover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transform: translateY(100%);
+}
+
+.hover-circle {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 200px;
+  height: 200px;
+  background-color: var(--pill-bg); /* Uses pillColor from props */
+  border-radius: 50%;
+  transform: translateX(-50%) scale(0);
+  z-index: -1;
+}
+
+/* --- Mobile Styles --- */
+.mobile-only {
+  display: none;
+}
+.desktop-only {
+  display: flex;
+}
+
+.mobile-menu-link.is-active {
+  color: #8a8a8a;
+}
+
+@media (max-width: 768px) {
+  .desktop-only {
+    display: none;
+  }
+  .mobile-only {
+    display: block;
+  }
+  /* (Your mobile menu styles go here) */
+}
